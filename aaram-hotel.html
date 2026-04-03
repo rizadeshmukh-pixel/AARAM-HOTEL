@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Aaram — Restaurant & Rooms, Umbergaon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F2EA;
+    --cream-dark: #EDE7D8;
+    --terracotta: #C4593A;
+    --terracotta-light: #D97A5A;
+    --terracotta-pale: #F5E5DF;
+    --earth: #8B6347;
+    --earth-dark: #5C3D28;
+    --gold: #C9A44A;
+    --gold-light: #E8C878;
+    --forest: #2E5038;
+    --forest-light: #4A7A5A;
+    --charcoal: #2A2420;
+    --warm-gray: #9A8F85;
+    --off-white: #FDFAF5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(247, 242, 234, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196, 89, 58, 0.12);
+    transition: box-shadow 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--earth-dark);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--terracotta); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--earth);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+  .nav-cta {
+    background: var(--terracotta);
+    color: white !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--earth-dark) !important; color: white !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(165deg, var(--cream) 0%, var(--terracotta-pale) 50%, #E8D5C8 100%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,89,58,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: 20%;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(46,80,56,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--forest);
+    color: #B8D4BE;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 1.8rem;
+    font-weight: 500;
+  }
+  .hero-badge::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5vw, 5rem);
+    font-weight: 400;
+    line-height: 1.08;
+    color: var(--earth-dark);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-sub {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--earth);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1.2rem; align-items: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--terracotta);
+    color: white;
+    padding: 0.85rem 2.2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--earth-dark); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--earth-dark);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--terracotta); }
+  .btn-ghost::after { content: '→'; transition: transform 0.2s; }
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(92, 61, 40, 0.1);
+  }
+  .hero-card-main {
+    grid-column: 1 / -1;
+    background: var(--earth-dark);
+    padding: 2.5rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .hero-card-main::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hotel-stats {
+    display: flex; gap: 2rem; position: relative; z-index: 1;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.25rem;
+  }
+  .hero-card-small {
+    padding: 1.5rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 140px;
+  }
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .icon-rest { background: var(--terracotta-pale); }
+  .icon-beach { background: #E0EEF5; }
+  .hero-card-small h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--earth-dark);
+    margin-bottom: 0.25rem;
+  }
+  .hero-card-small p {
+    font-size: 0.75rem;
+    color: var(--warm-gray);
+    line-height: 1.5;
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 400;
+    color: var(--earth-dark);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .section-title em { font-style: italic; color: var(--terracotta); }
+  .section-intro {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    max-width: 520px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: white;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-imagery {
+    position: relative;
+  }
+  .about-block {
+    background: var(--cream);
+    border-radius: 8px;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .about-block-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--earth-dark) 0%, #7A5040 40%, var(--terracotta) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+  }
+  .about-block-inner svg { opacity: 0.9; }
+  .about-floating-card {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: white;
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 8px 32px rgba(92,61,40,0.12);
+    display: flex; align-items: center; gap: 1rem;
+    min-width: 200px;
+  }
+  .rating-circle {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--forest);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .rating-circle span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+  .rating-text p { font-size: 0.85rem; font-weight: 500; color: var(--earth-dark); }
+  .rating-text small { font-size: 0.72rem; color: var(--warm-gray); }
+  .stars { color: var(--gold); font-size: 0.8rem; }
+
+  .about-text { padding-right: 1rem; }
+  .about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .highlight-item {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    padding: 1rem;
+    background: var(--cream);
+    border-radius: 6px;
+    border-left: 3px solid var(--terracotta);
+  }
+  .highlight-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .highlight-item h5 {
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--earth-dark);
+    margin-bottom: 0.2rem;
+  }
+  .highlight-item p { font-size: 0.75rem; color: var(--warm-gray); line-height: 1.5; }
+
+  /* ── FACILITIES ── */
+  .facilities {
+    background: var(--earth-dark);
+    padding: 6rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .facilities::before {
+    content: 'आराम';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18rem;
+    color: rgba(255,255,255,0.03);
+    top: -2rem;
+    right: -2rem;
+    font-weight: 700;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .facilities .section-label { color: var(--gold-light); }
+  .facilities .section-title { color: var(--cream); }
+  .facilities .section-intro { color: rgba(255,255,255,0.55); max-width: 480px; }
+  .facilities-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+    gap: 2rem;
+  }
+  .facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .facility-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 1.8rem 1.5rem;
+    transition: background 0.25s, border-color 0.25s, transform 0.2s;
+    cursor: default;
+  }
+  .facility-card:hover {
+    background: rgba(196,89,58,0.15);
+    border-color: rgba(196,89,58,0.4);
+    transform: translateY(-3px);
+  }
+  .facility-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .facility-card h4 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+  .facility-card p { font-size: 0.75rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+  /* ── ROOMS ── */
+  .rooms { background: var(--cream); }
+  .rooms-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .room-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(92,61,40,0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .room-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(92,61,40,0.15);
+  }
+  .room-img {
+    aspect-ratio: 16/10;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .room-img-deluxe { background: linear-gradient(135deg, #3D2B1F 0%, #6B4030 50%, var(--terracotta) 100%); }
+  .room-img-standard { background: linear-gradient(135deg, #2E3A2E 0%, var(--forest-light) 100%); }
+  .room-img-ac { background: linear-gradient(135deg, #1C2E3A 0%, #2A5570 100%); }
+  .room-img-label {
+    position: absolute; top: 1rem; left: 1rem;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    color: white;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+  .room-img-icon {
+    font-size: 3.5rem; opacity: 0.35;
+  }
+  .room-body { padding: 1.5rem; }
+  .room-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--earth-dark);
+    margin-bottom: 0.4rem;
+  }
+  .room-body p { font-size: 0.8rem; color: var(--warm-gray); line-height: 1.6; margin-bottom: 1rem; }
+  .room-amenities {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .amenity-tag {
+    background: var(--terracotta-pale);
+    color: var(--terracotta);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.3rem 0.65rem;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .room-cta {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--terracotta);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+  .room-cta:hover { gap: 0.7rem; }
+  .room-cta::after { content: '→'; }
+
+  /* ── RESTAURANT ── */
+  .restaurant {
+    background: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: 600px;
+  }
+  .restaurant-visual {
+    background: linear-gradient(145deg, var(--terracotta) 0%, var(--earth-dark) 60%, #1A0F08 100%);
+    padding: 5rem 4rem;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+  .restaurant-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='20' cy='20' r='1'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .rest-big-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .rest-big-text strong { font-weight: 600; font-style: normal; color: var(--gold-light); display: block; }
+  .rest-app-badge {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    padding: 0.75rem 1.2rem;
+    color: white;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: background 0.2s;
+    position: relative; z-index: 1;
+    width: fit-content;
+  }
+  .rest-app-badge:hover { background: rgba(255,255,255,0.18); }
+  .restaurant-info {
+    padding: 5rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .menu-items { margin-top: 2rem; }
+  .menu-category {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .menu-category:last-child { border-bottom: none; }
+  .menu-cat-header {
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer;
+  }
+  .menu-cat-header h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--earth-dark);
+  }
+  .menu-cat-header span { font-size: 0.7rem; color: var(--warm-gray); letter-spacing: 0.06em; }
+  .menu-items-list {
+    margin-top: 0.75rem;
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .menu-item {
+    background: var(--cream);
+    color: var(--earth);
+    font-size: 0.72rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    font-weight: 400;
+  }
+
+  /* ── LOCATION ── */
+  .location-section {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .location-map-placeholder {
+    background: linear-gradient(135deg, #C8D8E8 0%, #A8C4D8 50%, #88A8BC 100%);
+    border-radius: 10px;
+    aspect-ratio: 4/3;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .location-map-placeholder:hover { opacity: 0.9; }
+  .map-icon { font-size: 3rem; }
+  .map-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--earth-dark);
+    font-weight: 500;
+  }
+  .map-sublabel { font-size: 0.8rem; color: var(--earth); }
+  .map-pin {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px; height: 16px;
+    background: var(--terracotta);
+    border-radius: 50% 50% 50% 0;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    box-shadow: 0 0 0 4px rgba(196,89,58,0.2);
+  }
+  .nearby-list { margin-top: 2rem; }
+  .nearby-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .nearby-item:last-child { border-bottom: none; }
+  .nearby-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--terracotta-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .nearby-item p { font-size: 0.85rem; font-weight: 500; color: var(--earth-dark); }
+  .nearby-item small { font-size: 0.75rem; color: var(--warm-gray); }
+  .nearby-dist {
+    margin-left: auto;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--forest);
+    background: #E8F2EA;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--earth-dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    width: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+  .contact-info {
+    padding: 5rem 4rem;
+  }
+  .contact-info .section-label { color: var(--gold-light); }
+  .contact-info .section-title { color: var(--cream); }
+  .contact-details { margin-top: 2.5rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .contact-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    flex-shrink: 0;
+    margin-top: 0.45rem;
+  }
+  .contact-item h5 {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+  }
+  .contact-item p {
+    font-size: 0.9rem;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+  .contact-item a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .contact-item a:hover { color: white; }
+
+  .contact-cta-panel {
+    padding: 5rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .contact-cta-panel .section-title { color: var(--cream); }
+  .contact-cta-panel p { color: rgba(255,255,255,0.55); font-size: 0.9rem; line-height: 1.7; margin-bottom: 2rem; }
+  .cta-actions { display: flex; flex-direction: column; gap: 1rem; }
+  .cta-btn {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .cta-btn:hover { transform: translateX(4px); }
+  .cta-btn-primary { background: var(--terracotta); color: white; }
+  .cta-btn-primary:hover { background: #B8482E; }
+  .cta-btn-secondary {
+    background: rgba(255,255,255,0.06);
+    color: var(--cream);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .cta-btn-secondary:hover { background: rgba(255,255,255,0.1); }
+  .cta-btn-icon { font-size: 1.1rem; }
+  .cta-btn-text small { display: block; font-size: 0.7rem; opacity: 0.6; font-weight: 400; margin-top: 0.1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1A100A;
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+  }
+  .footer-logo span { color: var(--terracotta); font-style: italic; }
+  footer p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.25);
+    text-align: center;
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section, .hero, .about, .restaurant, .contact, .location-section { padding: 4rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+    .hero-visual { grid-template-columns: 1fr 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .facilities-grid { grid-template-columns: repeat(2, 1fr); }
+    .rooms-grid { grid-template-columns: 1fr; }
+    .restaurant { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
+    .contact::after { display: none; }
+    .location-section { grid-template-columns: 1fr; }
+    .about-floating-card { right: 0; bottom: -1rem; }
+    .facilities { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Hotel <span>Aaram</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#restaurant">Restaurant</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-badge">Umbergaon, Gujarat · Est. 2017</div>
+    <h1>Rest Well,<br>Eat <em>Better.</em></h1>
+    <p class="hero-sub">Your warmest home away from home in the heart of Umbergaon — where every stay comes with homely food, genuine care, and coastal breezes just 14 minutes away.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a Room</a>
+      <a href="#restaurant" class="btn-ghost">View Restaurant</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card hero-card-main">
+      <div class="hotel-stats">
+        <div class="stat-item">
+          <div class="stat-num">4.0</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">1.7K+</div>
+          <div class="stat-label">Reviews</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Service</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card hero-card-small">
+      <div>
+        <div class="card-icon icon-rest">🍽️</div>
+        <h4>In-house Restaurant</h4>
+        <p>Wholesome thalis &amp; home-style meals. Food delivery app available.</p>
+      </div>
+    </div>
+    <div class="hero-card hero-card-small">
+      <div>
+        <div class="card-icon icon-beach">🏖️</div>
+        <h4>Coastal Gateway</h4>
+        <p>Umbergaon Beach only 14 min away. Bordi &amp; Nargol nearby.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-imagery reveal">
+    <div class="about-block">
+      <div class="about-block-inner">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="50" width="100" height="65" rx="4" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+          <rect x="20" y="30" width="80" height="30" rx="4" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="30" y="18" width="60" height="20" rx="4" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+          <rect x="46" y="70" width="28" height="45" rx="2" fill="rgba(255,255,255,0.2)"/>
+          <rect x="20" y="62" width="20" height="18" rx="2" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <rect x="80" y="62" width="20" height="18" rx="2" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <line x1="60" y1="18" x2="60" y2="10" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="60" cy="8" r="3" fill="rgba(201,164,74,0.8)"/>
+        </svg>
+        <p style="color:rgba(255,255,255,0.5); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase;">Hotel Aaram</p>
+      </div>
+    </div>
+    <div class="about-floating-card">
+      <div class="rating-circle"><span>4.0</span></div>
+      <div class="rating-text">
+        <p>Guest Rating</p>
+        <div class="stars">★★★★☆</div>
+        <small>1,791 verified reviews</small>
+      </div>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <span class="section-label">About Hotel Aaram</span>
+    <h2 class="section-title">A <em>quiet retreat</em> in the city's heart</h2>
+    <p class="section-intro">Hotel Aaram has been welcoming guests since 2017 with warmth, comfort, and honest value. Located on Station Road (GIDC Colony Rd), Umbergaon — we're the ideal base for business travellers, families, and weekend explorers heading to the Valsad coast.</p>
+    <div class="about-highlights">
+      <div class="highlight-item">
+        <div class="highlight-icon">💼</div>
+        <div>
+          <h5>Business-friendly</h5>
+          <p>Wi-Fi, power backup &amp; CCTV all day</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🌊</div>
+        <div>
+          <h5>Coastal access</h5>
+          <p>14 min to Umbergaon Beach</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">🍛</div>
+        <div>
+          <h5>Homely food</h5>
+          <p>In-house A/C restaurant &amp; delivery app</p>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">💰</div>
+        <div>
+          <h5>Best value</h5>
+          <p>Budget-friendly with premium care</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section class="facilities" id="facilities">
+  <div class="facilities-header">
+    <div>
+      <span class="section-label">What we offer</span>
+      <h2 class="section-title" style="color:var(--cream); max-width:400px;">Everything you <em>need to stay</em> comfortable</h2>
+    </div>
+    <p class="section-intro" style="color:rgba(255,255,255,0.5);">From hot showers at midnight to HD television, every detail is taken care of so you can truly relax.</p>
+  </div>
+  <div class="facilities-grid reveal">
+    <div class="facility-card">
+      <span class="facility-icon">📶</span>
+      <h4>Free Wi-Fi</h4>
+      <p>High-speed internet across all rooms and common areas</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">❄️</span>
+      <h4>Air Conditioning</h4>
+      <p>All rooms fully air-conditioned with 24hr power backup</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">🚿</span>
+      <h4>Hot & Cold Water</h4>
+      <p>Attached bath with hot &amp; cold water in every room</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">📺</span>
+      <h4>LED TV</h4>
+      <p>HD multi-channel LED televisions in all rooms</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">🅿️</span>
+      <h4>Ample Parking</h4>
+      <p>Spacious free parking for guests — cars and two-wheelers</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">🔒</span>
+      <h4>CCTV Surveillance</h4>
+      <p>24/7 security cameras for your complete peace of mind</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">🛎️</span>
+      <h4>24hr Room Service</h4>
+      <p>Round-the-clock room service for all your needs</p>
+    </div>
+    <div class="facility-card">
+      <span class="facility-icon">👔</span>
+      <h4>Laundry Service</h4>
+      <p>Quick and reliable laundry for all guests</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms" id="rooms">
+  <div class="rooms-header">
+    <div>
+      <span class="section-label">Accommodation</span>
+      <h2 class="section-title">Spacious rooms,<br><em>restful nights</em></h2>
+    </div>
+    <p class="section-intro">Every room is richly appointed, spotlessly clean, and designed to feel like your own private space — whether you're here for a night or a month.</p>
+  </div>
+  <div class="rooms-grid reveal">
+    <div class="room-card">
+      <div class="room-img room-img-deluxe">
+        <span class="room-img-label">Most Popular</span>
+        <span class="room-img-icon">🛏️</span>
+      </div>
+      <div class="room-body">
+        <h3>Deluxe Room</h3>
+        <p>Our most popular room — generously sized with premium furnishings, attached hot &amp; cold bath, full AC, and city views. Perfect for extended stays.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">AC</span>
+          <span class="amenity-tag">Hot Water</span>
+          <span class="amenity-tag">LED TV</span>
+          <span class="amenity-tag">Wi-Fi</span>
+          <span class="amenity-tag">Power Backup</span>
+        </div>
+        <a href="tel:+919081610706" class="room-cta">Book This Room</a>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img room-img-standard">
+        <span class="room-img-label">Standard</span>
+        <span class="room-img-icon">🏠</span>
+      </div>
+      <div class="room-body">
+        <h3>Standard Room</h3>
+        <p>Clean, comfortable, and great value. Ideal for business travellers and solo guests looking for a relaxed overnight stay.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">AC</span>
+          <span class="amenity-tag">Hot Water</span>
+          <span class="amenity-tag">LED TV</span>
+          <span class="amenity-tag">Wi-Fi</span>
+        </div>
+        <a href="tel:+919081610706" class="room-cta">Book This Room</a>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img room-img-ac">
+        <span class="room-img-label">Family</span>
+        <span class="room-img-icon">👨‍👩‍👧</span>
+      </div>
+      <div class="room-body">
+        <h3>Family Room</h3>
+        <p>Spacious rooms configured for families, with extra bedding options and ample space. A comfortable home for your whole family.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">AC</span>
+          <span class="amenity-tag">Hot Water</span>
+          <span class="amenity-tag">LED TV</span>
+          <span class="amenity-tag">Extra Beds</span>
+        </div>
+        <a href="tel:+919081610706" class="room-cta">Book This Room</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANT -->
+<section class="restaurant" id="restaurant">
+  <div class="restaurant-visual">
+    <div class="rest-big-text">
+      Taste of<br>home,<br><strong>every meal.</strong>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=com.elunicaa.aaramrestaurant" class="rest-app-badge" target="_blank">
+      <span>📱</span>
+      <div>
+        <div style="font-size:0.7rem;opacity:0.7;margin-bottom:0.1rem;letter-spacing:0.06em;">Download on</div>
+        <div>Aaram Restaurant App</div>
+      </div>
+    </a>
+  </div>
+  <div class="restaurant-info reveal">
+    <span class="section-label">In-house Restaurant</span>
+    <h2 class="section-title">Fresh flavours,<br><em>crafted with care</em></h2>
+    <p class="section-intro">Our in-house A/C restaurant serves wholesome, home-style Gujarati and Indian meals made fresh with quality ingredients. From hearty breakfast thalis to comforting dinners — we cook like family.</p>
+    <div class="menu-items">
+      <div class="menu-category">
+        <div class="menu-cat-header">
+          <h4>Thali &amp; Meals</h4>
+          <span>House Specials</span>
+        </div>
+        <div class="menu-items-list">
+          <span class="menu-item">Gujarati Thali</span>
+          <span class="menu-item">Full Meal</span>
+          <span class="menu-item">Dal Chawal</span>
+          <span class="menu-item">Roti Sabzi</span>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-cat-header">
+          <h4>Snacks &amp; Quick Bites</h4>
+          <span>Anytime</span>
+        </div>
+        <div class="menu-items-list">
+          <span class="menu-item">Poha</span>
+          <span class="menu-item">Upma</span>
+          <span class="menu-item">Sandwiches</span>
+          <span class="menu-item">Omelette</span>
+          <span class="menu-item">Maggi</span>
+        </div>
+      </div>
+      <div class="menu-category">
+        <div class="menu-cat-header">
+          <h4>Beverages</h4>
+          <span>Chai &amp; More</span>
+        </div>
+        <div class="menu-items-list">
+          <span class="menu-item">Masala Chai</span>
+          <span class="menu-item">Coffee</span>
+          <span class="menu-item">Cold Drinks</span>
+          <span class="menu-item">Lassi</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1.8rem;">
+      <a href="https://hotelaaram.com/restro-menu.pdf" class="btn-primary" target="_blank">Download Full Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="location">
+  <div class="reveal">
+    <a href="https://www.google.com/maps/dir//Aaram+Restaurant+and+aaram/@20.1563726,72.7147336,12z" target="_blank" class="location-map-placeholder">
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;">
+        <div class="map-icon">🗺️</div>
+        <div class="map-label">Umbergaon, Gujarat</div>
+        <div class="map-sublabel">Click to open in Google Maps</div>
+      </div>
+      <div style="position:absolute;width:100%;height:100%;top:0;left:0;pointer-events:none;">
+        <!-- decorative grid lines -->
+        <svg width="100%" height="100%" style="position:absolute;inset:0;opacity:0.3">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#6B8EA0" stroke-width="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)"/>
+          <circle cx="50%" cy="50%" r="8" fill="#C4593A" opacity="0.8"/>
+          <circle cx="50%" cy="50%" r="16" fill="none" stroke="#C4593A" stroke-width="1.5" opacity="0.4"/>
+          <circle cx="50%" cy="50%" r="28" fill="none" stroke="#C4593A" stroke-width="1" opacity="0.2"/>
+        </svg>
+      </div>
+    </a>
+  </div>
+  <div class="reveal">
+    <span class="section-label">Location</span>
+    <h2 class="section-title">Perfectly <em>placed</em> for every occasion</h2>
+    <p class="section-intro">Plot No. B-5, Near U.I.A. Hall, Station Road (GIDC Colony Rd), Umargam, Gujarat 396171</p>
+    <div class="nearby-list">
+      <div class="nearby-item">
+        <div class="nearby-icon">🏖️</div>
+        <div>
+          <p>Umbergaon Beach</p>
+          <small>Sandy beach with calm waters &amp; food stalls</small>
+        </div>
+        <span class="nearby-dist">14 min</span>
+      </div>
+      <div class="nearby-item">
+        <div class="nearby-icon">🚉</div>
+        <div>
+          <p>Umbergaon Railway Station</p>
+          <small>Direct trains to Mumbai, Surat &amp; Vapi</small>
+        </div>
+        <span class="nearby-dist">2 min</span>
+      </div>
+      <div class="nearby-item">
+        <div class="nearby-icon">🌊</div>
+        <div>
+          <p>Bordi Beach</p>
+          <small>Chikoo orchards &amp; serene coastline</small>
+        </div>
+        <span class="nearby-dist">22 min</span>
+      </div>
+      <div class="nearby-item">
+        <div class="nearby-icon">🏞️</div>
+        <div>
+          <p>Nargol Beach</p>
+          <small>Tall trees &amp; scenic sandy shore</small>
+        </div>
+        <span class="nearby-dist">20 min</span>
+      </div>
+      <div class="nearby-item">
+        <div class="nearby-icon">🏭</div>
+        <div>
+          <p>GIDC Industrial Estate</p>
+          <small>Business hub — ideal for corporate stays</small>
+        </div>
+        <span class="nearby-dist">Walking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <span class="section-label">Get in Touch</span>
+    <h2 class="section-title" style="color:var(--cream);">We're ready<br>to <em>welcome</em> you</h2>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <h5>Address</h5>
+          <p>Plot No. B-5, Near U.I.A. Hall,<br>Station Rd (GIDC Colony Rd),<br>Umargam, Gujarat 396171</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <h5>Restaurant Reservations</h5>
+          <p><a href="tel:+919726723470">+91 97267 23470</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <h5>Room Bookings</h5>
+          <p><a href="tel:+919081610706">+91 90816 10706</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <h5>Check-out Time</h5>
+          <p style="color:var(--gold-light);">12:00 Noon</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-dot"></div>
+        <div>
+          <h5>Payment Methods</h5>
+          <p>Cash · Debit Card · Credit Card · Net Banking (NEFT)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-cta-panel reveal">
+    <h2 class="section-title" style="max-width:320px;">Book your stay with <em>Aaram</em> today</h2>
+    <p>Call us directly to check availability and make your reservation. Our staff is available around the clock to assist you.</p>
+    <div class="cta-actions">
+      <a href="tel:+919081610706" class="cta-btn cta-btn-primary">
+        <span class="cta-btn-icon">📞</span>
+        <div class="cta-btn-text">
+          Call for Rooms
+          <small>+91 90816 10706</small>
+        </div>
+      </a>
+      <a href="tel:+919726723470" class="cta-btn cta-btn-secondary">
+        <span class="cta-btn-icon">🍽️</span>
+        <div class="cta-btn-text">
+          Restaurant Enquiry
+          <small>+91 97267 23470</small>
+        </div>
+      </a>
+      <a href="https://www.google.com/maps/dir//Aaram+Restaurant+and+aaram/@20.1563726,72.7147336,12z" class="cta-btn cta-btn-secondary" target="_blank">
+        <span class="cta-btn-icon">🗺️</span>
+        <div class="cta-btn-text">
+          Get Directions
+          <small>Google Maps</small>
+        </div>
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.elunicaa.aaramrestaurant" class="cta-btn cta-btn-secondary" target="_blank">
+        <span class="cta-btn-icon">📱</span>
+        <div class="cta-btn-text">
+          Food Delivery App
+          <small>Download on Google Play</small>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Hotel <span>Aaram</span></div>
+  <p>© 2025 Hotel Aaram Restaurant &amp; Rooms, Umargam, Gujarat. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="https://hotelaaram.com/restro-menu.pdf" target="_blank">Menu PDF</a>
+    <a href="https://play.google.com/store/apps/details?id=com.elunicaa.aaramrestaurant" target="_blank">App</a>
+    <a href="https://www.google.com/maps/dir//Aaram+Restaurant+and+aaram/@20.1563726,72.7147336,12z" target="_blank">Directions</a>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
